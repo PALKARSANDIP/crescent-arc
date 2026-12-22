@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "title": "Design System: Crescent Arc",
+  "extensions": {
+    "colorMeta": {
+      "slab": { "role": "primary", "displayName": "Udaipur Slab Green", "canonical": "#1d3a2e", "tonalRamp": ["#08140e", "#11261d", "#1d3a2e", "#2c5342", "#456e5b", "#6a8f7d", "#9db3a5", "#d4e0d8"] },
+      "slab-deep": { "role": "primary", "displayName": "Slab Shadow", "canonical": "#11261d", "tonalRamp": ["#040a07", "#0a1711", "#11261d", "#1b3529", "#2b4a3b", "#476757", "#738f80", "#b5c6bc"] },
+      "crayon": { "role": "secondary", "displayName": "Yard Crayon", "canonical": "#e7c44b", "tonalRamp": ["#3a2e00", "#5a4700", "#6f5600", "#a3841b", "#cfac35", "#e7c44b", "#f2d97f", "#faefc6"] },
+      "crayon-deep": { "role": "secondary", "displayName": "Crayon Ochre", "canonical": "#6f5600", "tonalRamp": ["#1e1700", "#352900", "#4e3c00", "#6f5600", "#8f7110", "#b3922e", "#d6b864", "#f0e0ac"] },
+      "walnut": { "role": "tertiary", "displayName": "Walnut", "canonical": "#74513a", "tonalRamp": ["#20140c", "#382518", "#553a28", "#74513a", "#926c53", "#b08d76", "#cdb2a0", "#eadbd0"] },
+      "stone": { "role": "neutral", "displayName": "Makrana White", "canonical": "#e9ebe5", "tonalRamp": ["#262924", "#43473f", "#62675d", "#83887d", "#a5aa9f", "#c7cbc1", "#dadfd7", "#e9ebe5"] },
+      "stone-shade": { "role": "neutral", "displayName": "Stone Shade", "canonical": "#dadfd7", "tonalRamp": ["#232722", "#3f443d", "#5d635a", "#7d8479", "#9fa59a", "#c0c6bb", "#dadfd7", "#eef1ec"] },
+      "vein": { "role": "neutral", "displayName": "White Vein", "canonical": "#d9e2da", "tonalRamp": ["#1f2620", "#3a453c", "#58665a", "#79887b", "#9caa9e", "#bfcac1", "#d9e2da", "#eef3ef"] },
+      "vein-soft": { "role": "neutral", "displayName": "Faded Vein", "canonical": "#9db3a5", "tonalRamp": ["#1a241e", "#2f4036", "#476052", "#62806d", "#7f9b89", "#9db3a5", "#c0cfc5", "#e3eae5"] },
+      "ink": { "role": "neutral", "displayName": "Carbon Ink", "canonical": "#16201b", "tonalRamp": ["#0a0f0c", "#16201b", "#26332c", "#3a4840", "#56645c", "#7a877f", "#a7b1ab", "#d6dcd8"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#46544c", "tonalRamp": ["#111713", "#212b25", "#334038", "#46544c", "#606e66", "#808c85", "#a9b2ac", "#d7dcd9"] },
+      "alert": { "role": "neutral", "displayName": "Coral Alert", "canonical": "#f4a98f", "tonalRamp": ["#3d150a", "#652817", "#8f3d25", "#b95a3d", "#dc7c5e", "#f4a98f", "#f9c9b8", "#fde9e1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Inscription", "purpose": "The studio name across the opening slab; once per page." },
+      "headline": { "displayName": "Section Headline", "purpose": "One uppercase condensed headline per section." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs, capped at 62ch." },
+      "label": { "displayName": "Stencil Mark", "purpose": "Stage chips, lot marks, buttons and navigation marks." }
+    },
+    "shadows": [
+      { "name": "room-window", "value": "0 2.5rem 6rem -2rem rgb(0 0 0 / 0.55), 0 0 0 1px rgb(217 226 218 / 0.12)", "purpose": "The one lifted object: the room behind the opening slab." },
+      { "name": "chip-edge", "value": "inset 0 0 0 1px var(--color-ink-soft)", "purpose": "Keeps the white render chip visible on white stone." }
+    ],
+    "motion": [
+      { "name": "ease-stone", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Every state transition: heavy, slow to settle." },
+      { "name": "ease-scroll", "value": "(1 - cos(pi * t)) / 2", "purpose": "Scrubbed opening hinge and reveal; speed limits are tested in timeline.ts." },
+      { "name": "smooth-scroll", "value": "Lenis lerp 0.075, wheelMultiplier 0.85", "purpose": "Buttery scroll; off under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "split", "value": "48rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action, cut from white stone, on slab surfaces.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Begin a project <svg width=\"16\" height=\"10\" viewBox=\"0 0 16 10\" fill=\"none\" aria-hidden=\"true\"><path d=\"M0 5h14M10 1l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.8em; padding: 1em 1.4em 0.95em; font-family: var(--font-stencil, sans-serif); font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; text-decoration: none; background: #e9ebe5; color: #11261d; box-shadow: inset 0 0 0 1px #d9e2da; border: 0; border-radius: 0; transition: background-color 300ms cubic-bezier(0.22,1,0.36,1), transform 300ms cubic-bezier(0.22,1,0.36,1); } .ds-btn svg { transition: transform 400ms cubic-bezier(0.22,1,0.36,1); } .ds-btn:hover { background: #ffffff; } .ds-btn:hover svg { transform: translateX(0.25em); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #e7c44b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The same action on white stone surfaces.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Begin a project</a>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; padding: 1em 1.4em 0.95em; font-family: var(--font-stencil, sans-serif); font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; text-decoration: none; background: #16201b; color: #e9ebe5; border-radius: 0; transition: background-color 300ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-ink:hover { background: #11261d; } .ds-btn-ink:focus-visible { outline: 2px solid #e7c44b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Stage Chips",
+      "kind": "chip",
+      "refersTo": "chip-render",
+      "description": "Fixed state colours: white render, yellow site, green built.",
+      "html": "<span class=\"ds-chip ds-chip-render\">Render</span> <span class=\"ds-chip ds-chip-site\">Site</span> <span class=\"ds-chip ds-chip-built\">Built</span>",
+      "css": ".ds-chip { display: inline-block; padding: 0.42em 0.6em 0.38em; font-family: var(--font-stencil, sans-serif); font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; border-radius: 0; } .ds-chip-render { background: #e9ebe5; color: #16201b; box-shadow: inset 0 0 0 1px #46544c; } .ds-chip-site { background: #e7c44b; color: #11261d; } .ds-chip-built { background: #1d3a2e; color: #e9ebe5; box-shadow: inset 0 0 0 1px #9db3a5; }"
+    },
+    {
+      "name": "Slab Field",
+      "kind": "input",
+      "refersTo": "input-slab",
+      "description": "An open field on the slab: one rule, no box.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-n\">Name</label><input id=\"ds-n\" placeholder=\"Your name\"></div>",
+      "css": ".ds-field { background: #1d3a2e; padding: 24px; } .ds-field label { display: block; margin-bottom: 0.5rem; color: #d9e2da; } .ds-field input { width: 100%; padding: 0.8rem 0 0.7rem; background: transparent; color: #e9ebe5; border: 0; border-bottom: 1px solid #9db3a5; border-radius: 0; font: inherit; caret-color: #e7c44b; transition: border-color 300ms cubic-bezier(0.22,1,0.36,1); } .ds-field input::placeholder { color: #9db3a5; } .ds-field input:focus-visible { outline: none; border-bottom-color: #e7c44b; box-shadow: 0 1px 0 0 #e7c44b; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "description": "Wordmark and two quiet links; its tone follows the surface beneath it.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\">Crescent Arc</a><nav><a href=\"#\">Work</a><a href=\"#\">Process</a></nav></header>",
+      "css": ".ds-nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: rgb(233 235 229 / 0.95); color: #16201b; box-shadow: 0 1px 0 0 #dadfd7; } .ds-mark { font-family: var(--font-stencil, sans-serif); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: inherit; text-decoration: none; } .ds-nav nav { display: flex; gap: 36px; } .ds-nav nav a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 400ms cubic-bezier(0.22,1,0.36,1); } .ds-nav nav a:hover, .ds-nav nav a:focus-visible { background-size: 100% 1px; }"
+    },
+    {
+      "name": "Arch Frame",
+      "kind": "custom",
+      "description": "The one arch: a full-radius top on the closing image.",
+      "html": "<div class=\"ds-arch\"></div>",
+      "css": ".ds-arch { width: 220px; aspect-ratio: 3 / 4; border-top-left-radius: 999px; border-top-right-radius: 999px; overflow: hidden; background: linear-gradient(#74513a, #dadfd7); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Book-Matched Slab",
+    "overview": "The site is a sheet of polished Udaipur-green marble, cut and opened like a book. Two mirrored halves meet at a seam, and that seam is the page's spine. The opening swings the halves apart in 3D, and the room behind them comes up from render to built. Every later section alternates two stone surfaces: the dark green slab, and the pale Makrana-white stone the work is laid out on. The yard, where slabs stand numbered in wax crayon before they are cut, gives the only warm accent and the only markings.\n\nDensity is low and deliberate. A screen holds one idea, one image or one pair, with wide gutters and section spacing that grows to 12rem. The type is tall and condensed, cut like lettering on stone. Body copy is calm and short. Motion is slow and heavy, as if stone were moving, and the timeline enforces a speed limit.",
+    "keyCharacteristics": [
+      "Two surfaces only, slab and stone, and nothing between them.",
+      "A single vertical seam at 50% that runs through slab sections on wide screens.",
+      "Square corners everywhere except the one arch.",
+      "Crayon yellow marks a lot or the site stage, never an action or decoration.",
+      "Without WebGL, the marble comes from an SVG turbulence fallback, so the slab never shows as flat colour."
+    ],
+    "rules": [
+      { "name": "The Two Stones Rule", "body": "Every section is either slab or stone, and the header tone follows it. A third surface colour, card tint or gradient band is not part of this system.", "section": "colors" },
+      { "name": "The Crayon Is A Mark Rule", "body": "Crayon appears only where a person would chalk a slab: the site stage and a lot number. It never fills a button or a background, so yellow always means \"on site\".", "section": "colors" },
+      { "name": "The Scale Contrast Rule", "body": "The system has four sizes and no in-between steps. Hierarchy comes from the jump between display and body, not from a ramp.", "section": "typography" },
+      { "name": "The Stone Doesn't Float Rule", "body": "Nothing hovers on a shadow except the room window. Depth comes from turning a surface in space.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every section on slab or stone, and let the header follow its tone.",
+      "Do mark stages with the three chips (render, site, built), using exactly these labels and colours.",
+      "Do keep corners square. The arch on the closing image is the only curve.",
+      "Do use crayon-deep, not crayon, for marks on stone.",
+      "Do keep scroll motion within the limits in timeline.ts, eased with --ease-stone (cubic-bezier(0.22, 1, 0.36, 1))."
+    ],
+    "donts": [
+      "Don't add a third surface colour, gradient band or card tint.",
+      "Don't fill a button or a background with crayon. It is a mark, not a surface.",
+      "Don't add drop shadows to cards or images. Depth comes from rotation.",
+      "Don't add type sizes between display, headline, body and label.",
+      "Don't draw the seam line through text on narrow screens."
+    ]
+  }
+}

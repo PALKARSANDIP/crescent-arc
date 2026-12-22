@@ -1,0 +1,167 @@
+{
+  "note": "Files chosen for the site. `source` is relative to media/raw, or starts with `derived/` for a file made from those by media/tools, `name` is the clean name used in media/approved and in the site. Run `npm run media` after any change. See docs/MEDIA_INVENTORY.md for what each file shows.",
+  "images": [
+    {
+      "name": "living-built",
+      "source": "images/completed/WhatsApp Image 2026-12-16 at 11.36.24 (1).jpeg",
+      "aspect": "64:45"
+    },
+    {
+      "name": "wall-site",
+      "source": "images/site-progress/WhatsApp Image 2026-12-16 at 11.36.22.jpeg"
+    },
+    {
+      "name": "bedroom-render",
+      "source": "images/renders/WhatsApp Image 2026-12-16 at 11.36.20 (1).jpeg"
+    },
+    {
+      "name": "kids-render",
+      "source": "images/renders/WhatsApp Image 2026-12-16 at 11.36.29.jpeg"
+    },
+    {
+      "name": "kitchen-render",
+      "source": "images/renders/WhatsApp Image 2026-12-16 at 11.36.33.jpeg"
+    },
+    {
+      "name": "lounge-render",
+      "source": "images/renders/WhatsApp Image 2026-12-16 at 11.36.31 (1).jpeg"
+    },
+    {
+      "name": "bath-built",
+      "source": "images/completed/WhatsApp Image 2026-12-16 at 11.36.27 (2).jpeg"
+    },
+    {
+      "name": "balcony-built",
+      "source": "images/completed/WhatsApp Image 2026-12-16 at 11.36.27 (1).jpeg"
+    },
+    {
+      "name": "office-meeting-built",
+      "source": "images/completed/WhatsApp Image 2026-12-16 at 11.36.26.jpeg"
+    },
+    {
+      "name": "office-glass-built",
+      "source": "images/completed/WhatsApp Image 2026-12-16 at 11.36.27.jpeg"
+    },
+    {
+      "name": "villa-front",
+      "source": "images/renders/villa/V01-front.png",
+      "note": "Render (AI-generated concept villa). The master view of the villa from a drone, morning. Arrival still in the static tour."
+    },
+    {
+      "name": "villa-foyer",
+      "source": "images/renders/villa/V11-foyer.png",
+      "note": "Render (AI-generated concept villa). Foyer from the arched front door: crescent jali, brass mirror, arch to the living room.",
+      "depth": "derived/villa/V11-foyer-depth.png"
+    },
+    {
+      "name": "villa-living",
+      "source": "images/renders/villa/V10-living.png",
+      "note": "Render (AI-generated concept villa). Double-height living room, green marble wall, glass doors to the pool.",
+      "depth": "derived/villa/V10-living-depth.png"
+    },
+    {
+      "name": "villa-dining",
+      "source": "images/renders/villa/V12-dining.png",
+      "note": "Render (AI-generated concept villa). Dining table for eight, green marble kitchen island.",
+      "depth": "derived/villa/V12-dining-depth.png"
+    },
+    {
+      "name": "villa-mandir",
+      "source": "images/renders/villa/V13-mandir.png",
+      "note": "Render (AI-generated concept villa). White marble mandir in a fluted walnut wall, lit jali above.",
+      "depth": "derived/villa/V13-mandir-depth.png"
+    },
+    {
+      "name": "villa-bedroom",
+      "source": "images/renders/villa/V14-bedroom.png",
+      "note": "Render (AI-generated concept villa). Main bedroom facing the sea, walnut headboard wall.",
+      "depth": "derived/villa/V14-bedroom-depth.png"
+    },
+    {
+      "name": "villa-bath",
+      "source": "images/renders/villa/V15-bath.png",
+      "note": "Render (AI-generated concept villa). Main bath in green marble, stone tub under a window.",
+      "depth": "derived/villa/V15-bath-depth.png"
+    },
+    {
+      "name": "villa-kids",
+      "source": "images/renders/villa/V16-kids.png",
+      "note": "Render (AI-generated concept villa). Kids room with an arched reading nook.",
+      "depth": "derived/villa/V16-kids-depth.png"
+    },
+    {
+      "name": "villa-pool",
+      "source": "images/renders/villa/V20-pool.png",
+      "note": "Render (AI-generated concept villa). Crescent pool from the teak deck, late afternoon, three guests at a distance.",
+      "depth": "derived/villa/V20-pool-depth.png"
+    },
+    {
+      "name": "villa-pool-view",
+      "source": "images/renders/villa/V20-pool.png",
+      "crop": [
+        0,
+        0,
+        0.95,
+        0.95
+      ],
+      "depth": "derived/villa/V20-pool-depth.png",
+      "note": "V20 cut to the exact view of the live pool clip, so the tour can pass between the two unseen."
+    },
+    {
+      "name": "villa-cutaway-day",
+      "source": "images/renders/villa/V30-cutaway.png",
+      "note": "Render (AI-generated concept villa). Roof-off cutaway of the villa, day. Day/night slider."
+    },
+    {
+      "name": "villa-cutaway-sunset",
+      "source": "images/renders/villa/V32-cutaway-sunset.png",
+      "note": "Render (AI-generated concept villa). Same cutaway at sunset, same framing."
+    },
+    {
+      "name": "villa-cutaway-night",
+      "source": "images/renders/villa/V33-cutaway-night.png",
+      "note": "Render (AI-generated concept villa). Same cutaway at night, same framing."
+    }
+  ],
+  "videos": [
+    {
+      "name": "villa-flight",
+      "source": "derived/villa/villa-flight.mp4",
+      "kind": "frames",
+      "frames": 206,
+      "poster": "first",
+      "sharpen": 0.65,
+      "quality": 78,
+      "note": "F1-orbit and F2-arrive joined into one flight by media/tools/join.py: the orbit's every third frame, 8 frames made between the two clips, then every frame of the arrival, with one made in between where the drone moves far. No cut."
+    },
+    {
+      "name": "villa-to-pool",
+      "source": "videos/renders/villa/F4-to-pool.mp4",
+      "kind": "frames",
+      "frames": 124,
+      "note": "From the living room glass doors across the deck to the pool; ends near V20. Every frame of the clip is kept, so the walk flows.",
+      "sharpen": 0.65,
+      "quality": 76
+    },
+    {
+      "name": "villa-pool-live",
+      "source": "videos/renders/villa/R20-pool.mp4",
+      "kind": "clip",
+      "start": 0,
+      "end": 8,
+      "width": 1280,
+      "crf": 20,
+      "loop": 1,
+      "note": "Pool with three guests at a distance; looped with a 1 s crossfade."
+    },
+    {
+      "name": "villa-outro",
+      "source": "videos/renders/villa/Drone_circling_villa_b73aadc6.mp4",
+      "kind": "frames",
+      "frames": 96,
+      "sharpen": 0.65,
+      "quality": 80,
+      "note": "Drone from above the sea wall: the whole villa, pool and lawn, then a slow circle round to the arched front gate. The tour ends here, outside."
+    }
+  ]
+}

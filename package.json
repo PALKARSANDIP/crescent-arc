@@ -1,0 +1,13 @@
+{
+  "name": "crescent-arc",
+  "private": true,
+  "description": "Showcase site for Crescent Arc, a concept interior design studio",
+  "workspaces": ["frontend/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev -w @crescent-arc/web",
+    "build": "npm run build -w @crescent-arc/web",
+    "test": "npm test -w @crescent-arc/web",
+    "media": "npm run media -w @crescent-arc/web"
+  },
+  "engines": { "node": ">=24" }
+}

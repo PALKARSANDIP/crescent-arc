@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "title": "Crescent Arc · Interiors, from render to handover",
+    "description": "A concept interior design studio. Homes and offices, shown from the first render to the finished room."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Crescent Arc, top of page",
+    "label": "Main",
+    "work": "Work",
+    "process": "Process",
+    "begin": "Begin a project",
+    "villa": "Villa"
+  },
+  "stage": {
+    "render": "Render",
+    "site": "Site",
+    "built": "Built"
+  },
+  "villa": {
+    "mark": "Concept villa · Crescent Arc",
+    "title": "The Shore *Villa*",
+    "line": "A villa on the Alibaug coast, designed by Crescent Arc from the sea wall to the last cushion. It is a concept: every picture here is a render.",
+    "hint": "Scroll to arrive",
+    "skip": "Skip the tour",
+    "listHeading": "The villa, room by room",
+    "shots": {
+      "orbit": {
+        "lot": "V 01",
+        "room": "From the sea",
+        "detail": "Lime plaster, teak louvres, and a crescent pool on the lawn above the sea wall.",
+        "alt": "Drone view of a white two-storey villa among coconut palms, with a crescent-shaped pool on the lawn and the sea beyond."
+      },
+      "arrive": {
+        "lot": "V 02",
+        "room": "Through the arch",
+        "detail": "The drive ends at a tall arched door beside a carved stone jali.",
+        "alt": "The villa from above the drive: white walls, teak louvres, the arched front door, palms and the crescent pool."
+      },
+      "foyer": {
+        "lot": "V 03",
+        "room": "Foyer",
+        "detail": "Light through the crescent jali falls across white Makrana marble.",
+        "alt": "Entrance foyer: a carved jali screen, a round brass mirror over a fluted walnut console, and an arch through to a green marble wall."
+      },
+      "living": {
+        "lot": "V 04",
+        "room": "Living room",
+        "detail": "Double height, a book-matched wall of Udaipur green marble, and glass doors open to the lawn.",
+        "alt": "Double-height living room with a green marble wall, a linen sofa, two rust armchairs, and tall glass doors open to the garden and sea."
+      },
+      "mandir": {
+        "lot": "V 05",
+        "room": "Mandir",
+        "detail": "A carved white marble mandir set into fluted walnut, a lit jali above.",
+        "alt": "Prayer room: a carved white marble mandir in a fluted walnut wall, with a backlit jali panel above and marigolds on the steps."
+      },
+      "bedroom": {
+        "lot": "V 06",
+        "room": "Main bedroom",
+        "detail": "A walnut headboard wall in hidden light, and glass doors to the sea.",
+        "alt": "Main bedroom with a low walnut bed in white linen, a fluted walnut headboard wall, and glass doors open to a balcony with palms."
+      },
+      "bath": {
+        "lot": "V 07",
+        "room": "Main bath",
+        "detail": "Green marble walls, a stone tub under the window, brass taps on walnut.",
+        "alt": "Bathroom with green marble walls, a freestanding white tub under a window full of palms, and a walnut vanity with a round mirror."
+      },
+      "kids": {
+        "lot": "V 08",
+        "room": "Kids' room",
+        "detail": "A reading nook in an arched alcove, and a desk by the window.",
+        "alt": "Child's bedroom with a cushioned reading nook in an arched alcove, a sage bed, and a walnut desk by the window."
+      },
+      "dining": {
+        "lot": "V 09",
+        "room": "Dining and kitchen",
+        "detail": "A walnut table for eight, and an island in green marble under fluted walnut.",
+        "alt": "Dining room with a long walnut table for eight under a brass pendant, and a kitchen island in green marble behind it."
+      },
+      "pool": {
+        "lot": "V 10",
+        "room": "Out to the *crescent pool*",
+        "detail": "Where the lawn meets the sea: a pool curved like a quarter moon, edged in Makrana marble.",
+        "alt": "The crescent pool from the teak deck in late-afternoon light, guests relaxing at a distance, the sea beyond."
+      },
+      "outro": {
+        "lot": "V 11",
+        "room": "Round to *the gate*",
+        "detail": "The drone lifts over the sea wall, takes in the whole house, and circles round to the arched gate.",
+        "alt": "Drone view of the villa from above the sea wall: the crescent pool, the lawn, the teak louvres and the arched gate."
+      }
+    },
+    "dayNight": {
+      "lot": "V 12",
+      "heading": "Morning *to night*",
+      "line": "The same house with its roof lifted off. Keep scrolling and the day passes over it, or open a room on the plan.",
+      "label": "Time of day",
+      "day": "Morning",
+      "sunset": "Sunset",
+      "night": "Night",
+      "altDay": "Cutaway of the villa from above with the roof removed, in morning light: rooms, lawn, palms and the crescent pool.",
+      "altSunset": "The same cutaway at sunset, with warm low light and the first lamps on.",
+      "altNight": "The same cutaway at night: every room lit, the pool glowing turquoise, garden lights on the palms.",
+      "pins": "Rooms on the plan",
+      "close": "Close",
+      "hint": "Scroll to pass the day"
+    },
+    "walk": {
+      "lot": "V 13",
+      "heading": "Walk *through the house*",
+      "line": "Stand in each room and look around it. Drag the picture to turn, then step through to the next room.",
+      "hint": "Drag to look around",
+      "prev": "Previous room",
+      "next": "Next room",
+      "roomsLabel": "Rooms of the villa"
+    },
+    "begin": "Begin a project",
+    "altLive": "The crescent pool from the shaded deck, guests relaxing at a distance, the sea beyond."
+  },
+  "opening": {
+    "name": "Crescent *Arc*",
+    "line": "Interiors drawn, then built. Homes and offices, from the first render to the day you move in.",
+    "begin": "Begin a project",
+    "hint": "Scroll to open",
+    "lot": "Lot 01 · Main bedroom",
+    "caption": "A render from the studio: the main bedroom.",
+    "alt": "Render of a bedroom with a grey upholstered bed, warm under-bed light, beige curtains and a round wall sculpture."
+  },
+  "statement": {
+    "heading": "We build *what we draw.*",
+    "body": "Every room here began as a render. Some are still renders; others have been lived in for a while. Each carries a mark for the stage it has reached, so you always know which is which."
+  },
+  "yard": {
+    "heading": "Room *by room.*",
+    "intro": "Kids' rooms, kitchens, living rooms and baths. Scroll across the yard.",
+    "lot": "Lot {number}",
+    "spaces": {
+      "kids": {
+        "room": "Kids' bedroom",
+        "detail": "Mountain mural, study corner, a plane above the bed.",
+        "alt": "Render of a kids' bedroom with a blue mountain mural, a model plane, a study desk and shelves."
+      },
+      "bath": {
+        "room": "Bathroom",
+        "detail": "Grey stone, a glass shower and a floating vanity.",
+        "alt": "Photograph of a bathroom with grey stone walls, a white basin on a floating vanity and a glass shower."
+      },
+      "kitchen": {
+        "room": "Kitchen",
+        "detail": "Gloss white cabinets, patterned tiles, lit glass shelves.",
+        "alt": "Render of a kitchen with white gloss cabinets, a patterned tile backsplash and orange-lit glass shelves."
+      },
+      "living": {
+        "room": "Living room",
+        "detail": "White marble floor, lit display shelves, long sheer curtains.",
+        "alt": "Photograph of a finished living room with a white marble floor, lit display shelves, a grey sofa and curtains under a cove light."
+      },
+      "lounge": {
+        "room": "TV lounge",
+        "detail": "Walnut wall, a floating TV unit, warm cove light.",
+        "alt": "Render of a living room with a walnut panelled wall, a textured stone wall with a TV and a floating cabinet."
+      }
+    }
+  },
+  "process": {
+    "heading": "From render *to handover.*",
+    "render": {
+      "title": "Render",
+      "body": "We draw the room and render it until you can walk through it: light, material and furniture, before anything is ordered.",
+      "alt": "Render of a kitchen with white gloss cabinets, a patterned tile backsplash and orange-lit glass shelves."
+    },
+    "site": {
+      "title": "Site",
+      "body": "Carpentry, ceilings and lighting go in. You follow the work in photographs and short videos from the site.",
+      "alt": "Photograph on site: a book-matched white marble panel going up on a plywood wall, with tools on the floor."
+    },
+    "built": {
+      "title": "Handover",
+      "body": "We clean, style and walk you through the finished room, matched against the render you approved.",
+      "alt": "Photograph of a balcony with a wooden ceiling, potted plants and a view over a green ground."
+    }
+  },
+  "workspaces": {
+    "heading": "Offices *too.*",
+    "body": "Meeting rooms and glass partitions, for teams who need quiet and daylight.",
+    "meetingAlt": "Photograph of a meeting room with a white table, a slatted ceiling and a screen on a wooden wall.",
+    "glassAlt": "Photograph of a meeting room through glass, with a long table and a screen."
+  },
+  "close": {
+    "heading": "Begin *a project.*",
+    "body": "Tell us about the space and what you want from it.",
+    "archAlt": "A balcony opening onto trees and a green ground, seen through an arch.",
+    "form": {
+      "name": "Your name",
+      "contact": "Phone or email",
+      "contactHint": "We use it only to reply.",
+      "space": "Space",
+      "spaceChoose": "Choose one",
+      "spaceHome": "Home",
+      "spaceOffice": "Office",
+      "spaceVilla": "Villa",
+      "note": "About the space",
+      "notePlaceholder": "Rooms, size, when you move in",
+      "submit": "Send",
+      "sending": "Sending",
+      "errors": {
+        "name": "Enter your name.",
+        "contact": "Enter a phone number or an email address.",
+        "space": "Choose the kind of space.",
+        "note": "Keep it under 800 characters."
+      },
+      "concept": "Crescent Arc is a concept, so this was not sent. On a real studio's site it would reach the design team.",
+      "opened": "WhatsApp has opened with your message."
+    }
+  },
+  "footer": {
+    "concept": "Crescent Arc is a concept, not a real studio. This site demonstrates a studio website; the form sends nothing.",
+    "media": "Rooms shown are renders and photographs of interiors, marked with their stage.",
+    "top": "Back to top"
+  }
+}

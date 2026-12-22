@@ -1,0 +1,25 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Original pictures, videos and models are large. Keep them out of git and back them up elsewhere.
+# Only the folder layout (.gitkeep files) is committed.
+media/raw/**
+!media/raw/**/
+!media/raw/**/.gitkeep
+
+# Next.js build output
+.next/
+frontend/web/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Exported walkthrough videos are large; keep them out of git.
+media/video/
+
+# Films and depth maps made from media/raw by media/tools; large, and they can be made again.
+media/derived/
