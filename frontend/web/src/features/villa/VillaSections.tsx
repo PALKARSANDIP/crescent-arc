@@ -13,7 +13,7 @@ export function VillaSections() {
     Object.fromEntries(keys.map((k) => [k, t(`${prefix}${k}` as never)])) as Record<K, string>;
 
   const tour = {
-    ...pick("", ["mark", "title", "line", "hint", "skip", "listHeading", "begin", "altLive"] as const),
+    ...pick("", ["mark", "title", "line", "hint", "skip", "listHeading", "begin"] as const),
     render,
     shots: Object.fromEntries(CHAPTERS.map((id) => [id, pick(`shots.${id}.`, ["lot", "room", "detail", "alt"] as const)])),
   } as TourCopy;

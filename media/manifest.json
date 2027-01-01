@@ -44,8 +44,21 @@
     },
     {
       "name": "villa-front",
-      "source": "images/renders/villa/V01-front.png",
-      "note": "Render (AI-generated concept villa). The master view of the villa from a drone, morning. Arrival still in the static tour."
+      "source": "derived/villa/V01-front-x2.png",
+      "note": "Render (AI-generated concept villa), enlarged 2x by media/tools/upscale.py from images/renders/villa/V01-front.png. The master view of the villa from a drone, morning. The tour opens on it: the camera circles it by its depth and heads for the arched door.",
+      "depth": "derived/villa/V01-front-depth.png"
+    },
+    {
+      "name": "villa-approach",
+      "source": "derived/villa/V02-approach-x2.png",
+      "note": "Frame 42 of the render clip videos/renders/villa/F2-arrive.mp4 (AI-generated concept villa), enlarged 2x by media/tools/upscale.py. The front of the villa from the drive: the arched jali door stands open above the steps. The tour walks up to it.",
+      "depth": "derived/villa/V02-approach-depth.png"
+    },
+    {
+      "name": "villa-threshold",
+      "source": "derived/villa/V03-threshold-x2.png",
+      "note": "Frame 62 of the render clip videos/renders/villa/F2-arrive.mp4 (AI-generated concept villa), enlarged 2x by media/tools/upscale.py. At the open jali door, looking in: the foyer's arch and green marble wall beyond. The tour walks through it into the foyer.",
+      "depth": "derived/villa/V03-threshold-depth.png"
     },
     {
       "name": "villa-foyer",
@@ -96,18 +109,6 @@
       "depth": "derived/villa/V20-pool-depth.png"
     },
     {
-      "name": "villa-pool-view",
-      "source": "images/renders/villa/V20-pool.png",
-      "crop": [
-        0,
-        0,
-        0.95,
-        0.95
-      ],
-      "depth": "derived/villa/V20-pool-depth.png",
-      "note": "V20 cut to the exact view of the live pool clip, so the tour can pass between the two unseen."
-    },
-    {
       "name": "villa-cutaway-day",
       "source": "images/renders/villa/V30-cutaway.png",
       "note": "Render (AI-generated concept villa). Roof-off cutaway of the villa, day. Day/night slider."
@@ -123,45 +124,5 @@
       "note": "Render (AI-generated concept villa). Same cutaway at night, same framing."
     }
   ],
-  "videos": [
-    {
-      "name": "villa-flight",
-      "source": "derived/villa/villa-flight.mp4",
-      "kind": "frames",
-      "frames": 206,
-      "poster": "first",
-      "sharpen": 0.65,
-      "quality": 78,
-      "note": "F1-orbit and F2-arrive joined into one flight by media/tools/join.py: the orbit's every third frame, 8 frames made between the two clips, then every frame of the arrival, with one made in between where the drone moves far. No cut."
-    },
-    {
-      "name": "villa-to-pool",
-      "source": "videos/renders/villa/F4-to-pool.mp4",
-      "kind": "frames",
-      "frames": 124,
-      "note": "From the living room glass doors across the deck to the pool; ends near V20. Every frame of the clip is kept, so the walk flows.",
-      "sharpen": 0.65,
-      "quality": 76
-    },
-    {
-      "name": "villa-pool-live",
-      "source": "videos/renders/villa/R20-pool.mp4",
-      "kind": "clip",
-      "start": 0,
-      "end": 8,
-      "width": 1280,
-      "crf": 20,
-      "loop": 1,
-      "note": "Pool with three guests at a distance; looped with a 1 s crossfade."
-    },
-    {
-      "name": "villa-outro",
-      "source": "videos/renders/villa/Drone_circling_villa_b73aadc6.mp4",
-      "kind": "frames",
-      "frames": 96,
-      "sharpen": 0.65,
-      "quality": 80,
-      "note": "Drone from above the sea wall: the whole villa, pool and lawn, then a slow circle round to the arched front gate. The tour ends here, outside."
-    }
-  ]
+  "videos": []
 }

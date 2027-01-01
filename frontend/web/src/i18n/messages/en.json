@@ -34,8 +34,8 @@
       "arrive": {
         "lot": "V 02",
         "room": "Through the arch",
-        "detail": "The drive ends at a tall arched door beside a carved stone jali.",
-        "alt": "The villa from above the drive: white walls, teak louvres, the arched front door, palms and the crescent pool."
+        "detail": "The drive ends at a tall arched door of carved stone jali, standing open.",
+        "alt": "The front of the villa from the drive: white lime walls, teak louvres, and a tall arched jali door standing open above low steps, among palms and frangipani."
       },
       "foyer": {
         "lot": "V 03",
@@ -84,16 +84,10 @@
         "room": "Out to the *crescent pool*",
         "detail": "Where the lawn meets the sea: a pool curved like a quarter moon, edged in Makrana marble.",
         "alt": "The crescent pool from the teak deck in late-afternoon light, guests relaxing at a distance, the sea beyond."
-      },
-      "outro": {
-        "lot": "V 11",
-        "room": "Round to *the gate*",
-        "detail": "The drone lifts over the sea wall, takes in the whole house, and circles round to the arched gate.",
-        "alt": "Drone view of the villa from above the sea wall: the crescent pool, the lawn, the teak louvres and the arched gate."
       }
     },
     "dayNight": {
-      "lot": "V 12",
+      "lot": "V 11",
       "heading": "Morning *to night*",
       "line": "The same house with its roof lifted off. Keep scrolling and the day passes over it, or open a room on the plan.",
       "label": "Time of day",
@@ -108,7 +102,7 @@
       "hint": "Scroll to pass the day"
     },
     "walk": {
-      "lot": "V 13",
+      "lot": "V 12",
       "heading": "Walk *through the house*",
       "line": "Stand in each room and look around it. Drag the picture to turn, then step through to the next room.",
       "hint": "Drag to look around",
@@ -116,8 +110,7 @@
       "next": "Next room",
       "roomsLabel": "Rooms of the villa"
     },
-    "begin": "Begin a project",
-    "altLive": "The crescent pool from the shaded deck, guests relaxing at a distance, the sea beyond."
+    "begin": "Begin a project"
   },
   "opening": {
     "name": "Crescent *Arc*",

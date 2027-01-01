@@ -17,7 +17,7 @@ const approved = join(repo, "media/approved");
 const out = join(web, "public/media");
 const manifest = JSON.parse(readFileSync(join(repo, "media/manifest.json"), "utf8"));
 
-const WIDTHS = [640, 1024, 1600];
+const WIDTHS = [640, 1024, 1600, 2400, 3200];
 const generated = join(web, "src/generated");
 const only = process.argv[2]?.split(",");
 const table = { images: {}, frames: {}, clips: {} };
@@ -76,7 +76,8 @@ async function image(entry) {
       const [l, t, w, h] = entry.crop;
       depth = depth.extract({ left: Math.round(l * d.width), top: Math.round(t * d.height), width: Math.round(w * d.width), height: Math.round(h * d.height) });
     }
-    await depth.webp({ quality: 88 }).toFile(join(out, `${entry.name}-depth.webp`));
+    // lossless: a little noise in the depth would make straight edges waver as the camera walks in
+    await depth.webp({ lossless: true }).toFile(join(out, `${entry.name}-depth.webp`));
   }
   const widths = WIDTHS.filter((w) => w < width).concat(width);
   for (const w of widths) {

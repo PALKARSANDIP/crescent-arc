@@ -467,8 +467,6 @@ p {
 /* the canvas waits, transparent, until its first picture is drawn */
 .tour__window canvas { opacity: 0; visibility: hidden; }
 /* the live pool lies under the canvas and follows its slow zoom */
-.tour__live { position: absolute; inset: 0; display: none; will-change: transform; }
-.tour__live[data-near="true"] { display: block; }
 .tour__scrim {
   position: absolute;
   inset: 0;
@@ -539,11 +537,13 @@ p {
 }
 .tour__caption {
   opacity: 0;
+  visibility: hidden;
   transform: translateY(0.75rem);
-  transition: opacity 700ms var(--ease-stone), transform 700ms var(--ease-stone);
+  /* hidden once it has faded: a frosted box costs a blur on every frame of the moving picture behind it */
+  transition: opacity 700ms var(--ease-stone), transform 700ms var(--ease-stone), visibility 0s linear 700ms;
   pointer-events: none;
 }
-.tour__caption[data-active="true"] { opacity: 1; transform: none; }
+.tour__caption[data-active="true"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .tour__caption[data-active="true"] .btn { pointer-events: auto; }
 .tour__caption:not([data-active="true"]) .btn { visibility: hidden; }
 .tour__aside {
@@ -945,5 +945,40 @@ html:has(dialog[open]) { overflow: hidden; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Depth on scroll: a framed picture rises out of the page in perspective while its picture drifts
+   inside the frame, and a heading tips up into place. Decorative, so browsers without
+   scroll-driven animations simply show everything at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes rise-frame {
+      from { opacity: 0.35; transform: perspective(1400px) translateY(3.5rem) rotateX(14deg) scale(0.94); }
+    }
+    @keyframes drift-picture {
+      from { transform: scale(1.12) translateY(-4%); }
+      to { transform: scale(1.12) translateY(4%); }
+    }
+    @keyframes rise-words {
+      from { opacity: 0; transform: perspective(900px) translateY(0.5em) rotateX(36deg); }
+    }
+    .rise {
+      transform-origin: 50% 100%;
+      animation: rise-frame linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .rise img {
+      animation: drift-picture linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .rise-words {
+      transform-origin: 50% 100%;
+      animation: rise-words linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
   }
 }

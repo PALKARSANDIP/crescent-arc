@@ -16,7 +16,7 @@ export function Process() {
   const ts = useTranslations("stage");
   return (
     <section id="process" className="stone seam px-gutter py-section" data-tone="stone" aria-labelledby="process-title">
-      <h2 id="process-title" className="t-display mb-16 md:mb-28 md:w-1/2 md:pe-[var(--spacing-gutter)]">
+      <h2 id="process-title" className="t-display rise-words mb-16 md:mb-28 md:w-1/2 md:pe-[var(--spacing-gutter)]">
         <Accent text={t("heading")} />
       </h2>
       <ol className="flex flex-col gap-20 md:gap-32" role="list">
@@ -29,7 +29,7 @@ export function Process() {
                 <h3 className="t-title">{t(`${key}.title`)}</h3>
                 <p className="measure text-ink-soft">{t(`${key}.body`)}</p>
               </div>
-              <div className={`aspect-[4/3] overflow-hidden bg-stone-shade ${flip ? "md:order-1" : ""}`}>
+              <div className={`rise aspect-[4/3] overflow-hidden bg-stone-shade ${flip ? "md:order-1" : ""}`}>
                 <ResponsiveImage
                   name={site.process[key]}
                   alt={t(`${key}.alt`)}
