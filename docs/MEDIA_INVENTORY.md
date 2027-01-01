@@ -106,13 +106,13 @@ Made from `docs/SHOT_LIST.md` with Gemini (stills) and Google Flow / Veo (videos
 
 | File | Site name | Use |
 |---|---|---|
-| V01-front.png | villa-front | share image; spare still |
+| V01-front.png | villa-front (from the 2x enlargement, 4800 px, so the walk up to the door stays sharp) | tour opening: the camera circles it by its depth and heads for the arched door; share image |
+| F2-arrive.mp4, frames 42 and 62 | villa-approach, villa-threshold (each enlarged 2x, 2560 px) | tour: the front of the house from the drive, then the open door with the foyer beyond; the camera walks up to the door and through it. Frame 62 was chosen over 66 because 66 is blurred by the clip's camera motion |
 | V10-living.png … V16-kids.png, V11-foyer.png | villa-living, villa-foyer, villa-dining, villa-mandir, villa-bedroom, villa-bath, villa-kids | tour rooms, still list |
-| V20-pool.png | villa-pool | spare (the pool clip carries its own poster) |
+| V20-pool.png | villa-pool | tour ending, still list |
 | V30 / V32 / V33 cutaway | villa-cutaway-day / -sunset / -night | day/night slider (same framing) |
-| F1-orbit.mp4 + F2-arrive.mp4 | villa-flight (206 frames; first frame is the poster) | tour opening, one flight from the sea to the foyer |
-| F4-to-pool.mp4 | villa-to-pool (all 124 frames) | walk to the pool |
-| R20-pool.mp4 | villa-pool-live (7 s loop, 1 s crossfade) | pool ending |
+
+Since 2026-12-31 the site uses no video: the client found the drone-film opening stuck and broke, so the tour runs on stills with depth. The films `villa-flight` (F1-orbit + F2-arrive), `villa-to-pool` (F4-to-pool), `villa-outro` (Drone_circling_villa) and the clip `villa-pool-live` (R20-pool) were taken out of `media/manifest.json`; their originals stay in `media/raw` and their approved copies in `media/approved`, to be used again by adding them back.
 
 Not used yet: V02-front-sunset, V03-front-night (a second slider view), V04-sea. The other files in these folders are the untrimmed tool outputs the approved files were cut from.
 
@@ -125,9 +125,10 @@ These are not in git. They can be made again; the models are downloaded once.
 | File | Made by | Model |
 |---|---|---|
 | `villa/villa-flight.mp4` | `python media/tools/join.py <model>` | RIFE 4.9, `rife49_ensemble_True_scale_1_sim.onnx` from huggingface.co/yuvraj108c/rife-onnx |
+| `villa/V01-front-x2.png`, `villa/V02-approach-x2.png`, `villa/V03-threshold-x2.png` (and the two frames as taken from the clip) | `python media/tools/upscale.py <model> [name ...]` (ffmpeg takes the frames out) | Swin2SR lightweight x2, `onnx/model.onnx` from huggingface.co/Xenova/swin2SR-lightweight-x2-64 (run with onnxruntime-directml on the GPU) |
 | `villa/*-depth.png` | `python media/tools/depth.py <model>` | Depth Anything V2 Small, `onnx/model_fp16.onnx` from huggingface.co/onnx-community/depth-anything-v2-small |
 
-Then `npm run media`, or `npm run media -- <name>,<name>` for only some entries. `villa-pool-view` is V20 cut to the exact view of the live pool clip.
+Then `npm run media`, or `npm run media -- <name>,<name>` for only some entries. `villa-flight.mp4` is no longer used by the site.
 
 ## Clean-up, 2026-12-21
 

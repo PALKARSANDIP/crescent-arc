@@ -14,7 +14,7 @@ export function SmoothScroll() {
     let cancelled = false;
     loadMotion().then(({ gsap, ScrollTrigger, Lenis }) => {
       if (cancelled) return;
-      const lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.8, touchMultiplier: 1 });
+      const lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.7, touchMultiplier: 0.9 });
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(tick);

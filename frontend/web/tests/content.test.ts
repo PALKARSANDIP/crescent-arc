@@ -38,10 +38,9 @@ test("the concept site sends nothing", () => {
 
 test("every villa shot has its media, and every chapter its words", () => {
   for (const s of VILLA_SHOTS) {
-    if (s.film.kind === "film") assert.equal(media.frames[s.media]?.count, s.film.frames, `frames for ${s.media}`);
-    else assert.ok(media.images[s.media], `missing image ${s.media}`);
+    assert.ok(media.images[s.media], `missing image ${s.media}`);
     if (s.still) assert.ok(media.images[s.still], `missing still ${s.still}`);
-    assert.equal(s.chapters.length, s.film.chapters.length, `${s.media}: one moment for each chapter`);
+    assert.equal(s.chapters.length, s.camera.chapters.length, `${s.media}: one moment for each chapter`);
     assert.ok(s.vp.every((v) => v > 0 && v < 1), `the way out of ${s.media} lies inside the picture`);
   }
   assert.equal(new Set(CHAPTERS).size, CHAPTERS.length);
@@ -50,17 +49,11 @@ test("every villa shot has its media, and every chapter its words", () => {
     assert.ok(m?.lot && m?.room && m?.detail && m?.alt, `messages missing for ${id}`);
   }
   for (const n of Object.values(VILLA.dayNight)) assert.ok(media.images[n], `missing image ${n}`);
-  assert.ok(media.clips[VILLA.pool.live] && media.images[VILLA.pool.still], "missing live pool");
 });
 
-test("every room of the tour has a depth map, and every film its camera moves", () => {
+test("every picture of the tour has a depth map", () => {
   const dir = new URL("../public/media/", import.meta.url);
-  for (const s of VILLA_SHOTS) {
-    if (s.film.kind === "film") {
-      const moves = JSON.parse(readFileSync(new URL(`${s.media}/moves.json`, dir), "utf8"));
-      assert.equal(moves.length, (s.film.frames - 1) * 6);
-    } else assert.ok(existsSync(new URL(`${s.media}-depth.webp`, dir)), `depth of ${s.media}`);
-  }
+  for (const s of VILLA_SHOTS) assert.ok(existsSync(new URL(`${s.media}-depth.webp`, dir)), `depth of ${s.media}`);
 });
 
 test("the villa is a concept: its pictures come from the renders folder", () => {

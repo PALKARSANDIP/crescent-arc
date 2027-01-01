@@ -38,13 +38,14 @@ export function WalkThrough({ copy }: { copy: WalkCopy }) {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const section = root.current!;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const box = canvas.current!.getBoundingClientRect();
+        // measured on the frame around the canvas: the canvas itself is not laid out until the walk is on
+        const box = canvas.current!.parentElement!.getBoundingClientRect();
         const shown = Math.max(box.width, box.height * (16 / 9)) * dpr * (1 + STAND);
         const size = [1600, 2400].find((w) => w >= shown) ?? 2400;
         let reel: Reel;
         try {
           reel = new Reel(canvas.current!, {
-            sources: rooms.map((r) => ({ urls: [mediaUrl(`${r.image}-${size}.webp`)], vp: [0.5, 0.5] as const, depth: depthUrl(r.image) })),
+            sources: rooms.map((r) => ({ url: mediaUrl(`${r.image}-${size}.webp`), vp: [0.5, 0.5] as const, depth: depthUrl(r.image) })),
             imageAspect: 16 / 9,
             onReady: () => gsap.to(canvas.current, { autoAlpha: 1, duration: 0.6 }),
             onLost: () => {
@@ -60,7 +61,7 @@ export function WalkThrough({ copy }: { copy: WalkCopy }) {
         let current = 0;
         let moving = false;
         const eye = { x: 0, y: 0 };
-        const view = (source: number, push = STAND) => ({ source, frame: 0, push });
+        const view = (source: number, push = STAND) => ({ source, push });
         const draw = () => reel.look(eye.x, eye.y);
         reel.set({ a: view(0), b: null, t: 0, kind: "fade" });
 

@@ -4,26 +4,29 @@ import { useEffect, useRef } from "react";
 import { loadMotion } from "@/lib/motion/loadMotion";
 import { isEnabled } from "@/config/flags";
 import { CHAPTERS, STILLS, VILLA, VILLA_SHOTS, type ChapterId } from "@/config/villa";
-import { depthUrl, frameInfo, frameUrls, imageInfo, mediaUrl, movesUrl } from "@/lib/media";
-import { SCRUB, clamp01, planTour, tourState, type ShotView } from "@/lib/motion/timeline";
+import { depthUrl, imageInfo, mediaUrl } from "@/lib/media";
+import { SCRUB, TOUR, clamp01, planTour, tourState, type ShotView } from "@/lib/motion/timeline";
 import { Reel } from "@/lib/webgl/reel";
 import { ResponsiveImage } from "@/components/shared/ResponsiveImage";
 import { StageChip } from "@/components/shared/StageChip";
-import { AutoVideo } from "@/components/shared/AutoVideo";
 import { Arrow } from "@/components/shared/Arrow";
 import { Accent, plain } from "@/components/shared/Accent";
 
 export type ShotCopy = Record<"lot" | "room" | "detail" | "alt", string>;
-export type TourCopy = Record<"mark" | "title" | "line" | "hint" | "skip" | "listHeading" | "render" | "begin" | "altLive", string> & {
+export type TourCopy = Record<"mark" | "title" | "line" | "hint" | "skip" | "listHeading" | "render" | "begin", string> & {
   shots: Record<ChapterId, ShotCopy>;
 };
 
 /** the chapters that end in an invitation */
-const INVITES: readonly ChapterId[] = ["pool", "outro"];
+const INVITES: readonly ChapterId[] = ["pool"];
+/** how far the camera turns toward the pointer, sideways and up or down, in picture widths */
+const LEAN = [0.014, 0.006] as const;
+/** where the opening camera starts, to one side of its path, in picture widths */
+const ENTER_SLIDE = 0.035;
 
-// The villa tour: one walk on one pinned canvas. The drone circles the house and comes in under
-// the arch, the camera goes from room to room and out through the glass doors to the pool, and
-// the drone lifts off again over the sea wall. The camera never stops while the visitor scrolls.
+// The villa tour: one walk on one pinned canvas, all of it on still pictures with depth. The camera
+// circles the house, walks in through the arched door, goes from room to room and out through the
+// glass doors to the pool. The camera never stops while the visitor scrolls.
 // Without WebGL, with reduced motion or with the flag off, the opening picture stays and the
 // rooms follow as a list of stills.
 export function VillaTour({ copy }: { copy: TourCopy }) {
@@ -33,8 +36,6 @@ export function VillaTour({ copy }: { copy: TourCopy }) {
   const hint = useRef<HTMLParagraphElement>(null);
   const captions = useRef<HTMLOListElement>(null);
   const rail = useRef<HTMLOListElement>(null);
-  const live = useRef<HTMLDivElement>(null);
-  const poster = frameInfo(VILLA.poster);
   const told = CHAPTERS.slice(1);
 
   useEffect(() => {
@@ -47,28 +48,29 @@ export function VillaTour({ copy }: { copy: TourCopy }) {
       revert = () => mm.revert();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const section = root.current!;
-        // a room's picture is fetched at the size it is shown, so it is never stretched soft
+        // a picture is fetched at the size it is shown, so it is never stretched soft
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const box = canvas.current!.getBoundingClientRect();
-        const shown = Math.max(box.width, box.height * (16 / 9)) * dpr * (1 + 0.2);
-        const size = (name: string) => {
-          const { widths } = imageInfo(name);
-          return widths.find((w) => w >= 1024 && w >= shown) ?? widths[widths.length - 1];
+        // measured on the window around the canvas: the canvas itself is not laid out until the tour is on
+        const box = canvas.current!.parentElement!.getBoundingClientRect();
+        const shown = Math.max(box.width, box.height * (16 / 9)) * dpr;
+        // a phone may not hold a picture wider than 4096 on its GPU, and has the memory for less
+        const most = window.innerWidth < 768 ? 2400 : 4800;
+        // the size a shot is seen at when the camera has walked furthest into it
+        const size = ({ media, camera }: (typeof VILLA_SHOTS)[number]) => {
+          const closest = (camera.zoom ?? 1) * (1 + camera.screens * TOUR.push * Math.min(1, camera.pace ?? 1) * 0.55);
+          const widths = imageInfo(media).widths.filter((w) => w <= most);
+          return widths.find((w) => w >= 1024 && w >= shown * closest) ?? widths[widths.length - 1];
         };
-        let cover = 1;
-        let drawn = false;
+        // the opening: the camera starts a little wide and to one side, and settles as the page opens
+        const enter = { v: 1 };
         let reel: Reel;
         try {
           reel = new Reel(canvas.current!, {
-            sources: VILLA_SHOTS.map((s) =>
-              s.film.kind === "film"
-                ? { urls: frameUrls(s.media), vp: s.vp, moves: movesUrl(s.media) }
-                : { urls: [mediaUrl(`${s.media}-${size(s.media)}.webp`)], vp: s.vp, depth: depthUrl(s.media) },
-            ),
+            sources: VILLA_SHOTS.map((s) => ({ url: mediaUrl(`${s.media}-${size(s)}.webp`), vp: s.vp, depth: depthUrl(s.media), pass: s.pass })),
             imageAspect: 16 / 9,
             onReady: () => {
-              drawn = true;
-              gsap.to(canvas.current, { autoAlpha: cover, duration: 0.6 });
+              gsap.to(canvas.current, { autoAlpha: 1, duration: 0.6 });
+              gsap.to(enter, { v: 0, duration: 3.2, ease: "power2.out", onUpdate: () => apply(head.x) });
             },
             onLost: () => {
               section.dataset.cinema = "off";
@@ -82,34 +84,27 @@ export function VillaTour({ copy }: { copy: TourCopy }) {
         reel.resize();
         reel.load();
 
-        // a film's pace (how much each frame changes) comes from the media table
-        const shots = VILLA_SHOTS.map((s) => (s.film.kind === "film" ? { ...s.film, pace: frameInfo(s.media).pace } : s.film));
+        const shots = VILLA_SHOTS.map((s) => s.camera);
         const plan = planTour(shots);
-        const pool = shots.findIndex((f) => f.kind === "live");
         const items = Array.from(captions.current!.children) as HTMLElement[];
         const marks = Array.from(rail.current!.children) as HTMLElement[];
         const head = { x: 0 };
-        // 1 when the scroll has come to rest: a film then settles on its nearest real frame, so the
-        // picture the visitor stops on is as sharp as the footage
-        const rest = { at: 0 };
+        // where the pointer is, eased: the camera leans toward it, and by the depth the room turns
+        const lean = { x: 0, y: 0 };
         let chapter = -1;
         let words = false;
-        const source = (v: ShotView) => ({ source: v.index, frame: v.frame + (Math.round(v.frame) - v.frame) * rest.at, push: v.push, zoom: v.zoom, at: v.at });
+        const source = (v: ShotView) => {
+          const first = v.index === 0 ? enter.v : 0;
+          return {
+            source: v.index,
+            push: v.push,
+            zoom: v.zoom + first * 0.05,
+            pan: [v.pan + lean.x - first * ENTER_SLIDE, lean.y] as const,
+          };
+        };
         const apply = (x: number) => {
           const s = tourState(x, shots, plan);
           reel.set({ a: source(s.a), b: s.b && source(s.b), t: s.t, kind: s.b ? VILLA_SHOTS[s.b.index].into : "fade" });
-          // the clip loads and plays only around its own shot
-          const near = String(x > plan.from[pool] - 1.5 && x < plan.to[pool] + 0.5);
-          if (live.current!.dataset.near !== near) live.current!.dataset.near = near;
-          // at the pool the canvas lifts off the live clip, which follows the same slow zoom
-          if (s.cover !== cover) {
-            cover = s.cover;
-            if (drawn) gsap.set(canvas.current, { autoAlpha: cover, overwrite: true });
-          }
-          if (cover < 1) {
-            const [x0, y0] = s.a.at;
-            gsap.set(live.current, { scale: s.a.zoom, transformOrigin: `${x0 * 100}% ${y0 * 100}%` });
-          }
           gsap.set(intro.current, { autoAlpha: 1 - clamp01((x - 0.35) / 0.5) });
           gsap.set(hint.current, { autoAlpha: 1 - clamp01(x / 0.15) });
           if (s.words !== words || s.chapter !== chapter) {
@@ -122,25 +117,19 @@ export function VillaTour({ copy }: { copy: TourCopy }) {
             });
           }
         };
-        const travel = () => {
-          if (rest.at > 0) rest.at = Math.max(0, rest.at - 0.2);
-          apply(head.x);
-          // once the camera has stopped
-          gsap.killTweensOf(rest);
-          gsap.to(rest, { at: 1, duration: 0.5, delay: 0.12, ease: "sine.inOut", onUpdate: () => apply(head.x) });
-        };
 
         // the scroll leads; the camera follows a moment behind, so it glides instead of jumping
         gsap.to(head, {
           x: plan.screens,
           ease: "none",
-          onUpdate: travel,
+          onUpdate: () => apply(head.x),
           scrollTrigger: {
             trigger: section,
             start: "top top",
             end: () => `+=${window.innerHeight * plan.screens}`,
             pin: true,
-            scrub: SCRUB,
+            // the heaviest pin on the page: the camera glides on well after the hand leaves the wheel
+            scrub: SCRUB * 1.3,
             invalidateOnRefresh: true,
             onRefresh: () => {
               reel.resize();
@@ -149,13 +138,11 @@ export function VillaTour({ copy }: { copy: TourCopy }) {
           },
         });
 
-        // the room leans a little toward the pointer, as if the visitor turned their head
-        const look = { x: 0, y: 0 };
-        const lookX = gsap.quickTo(look, "x", { duration: 1.4, ease: "power3", onUpdate: () => reel.look(look.x, look.y) });
-        const lookY = gsap.quickTo(look, "y", { duration: 1.4, ease: "power3" });
+        const leanX = gsap.quickTo(lean, "x", { duration: 1.6, ease: "power3", onUpdate: () => apply(head.x) });
+        const leanY = gsap.quickTo(lean, "y", { duration: 1.6, ease: "power3" });
         const onMove = (e: PointerEvent) => {
-          lookX((e.clientX / window.innerWidth - 0.5) * 0.16);
-          lookY((e.clientY / window.innerHeight - 0.5) * 0.1);
+          leanX((e.clientX / window.innerWidth - 0.5) * 2 * LEAN[0]);
+          leanY((e.clientY / window.innerHeight - 0.5) * 2 * LEAN[1]);
         };
         const fine = window.matchMedia("(pointer: fine)").matches;
         if (fine) window.addEventListener("pointermove", onMove);
@@ -180,20 +167,7 @@ export function VillaTour({ copy }: { copy: TourCopy }) {
     <section ref={root} id="villa" className="tour" data-tone="slab" data-cinema="off" aria-labelledby="villa-title">
       <div className="tour__stage">
         <div className="tour__window">
-          <picture>
-            <source type="image/avif" srcSet={mediaUrl(`${VILLA.poster}-poster.avif`)} />
-            <img
-              src={mediaUrl(`${VILLA.poster}-poster.webp`)}
-              alt={copy.shots.orbit.alt}
-              width={poster.width}
-              height={poster.height}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div ref={live} className="tour__live" data-film>
-            <AutoVideo name={VILLA.pool.live} label={copy.altLive} />
-          </div>
+          <ResponsiveImage name={VILLA.poster} alt={copy.shots.orbit.alt} sizes="100vw" priority />
           <canvas ref={canvas} data-film aria-hidden="true" />
         </div>
         <div className="tour__scrim" aria-hidden="true" />
